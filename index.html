@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vương Quốc Toán Học Kỳ Thú - Đấu Trường 299</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f0f9ff;
+        }
+        .custom-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+        }
+        .pop-effect {
+            transition: all 0.3s ease;
+        }
+        .pop-effect:hover {
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header chào mừng sinh động -->
+    <header class="bg-gradient-to-r from-pink-400 via-amber-400 to-emerald-400 text-slate-900 py-8 px-4 text-center rounded-b-[2rem] shadow-lg relative overflow-hidden">
+        <div class="absolute top-2 left-2 text-3xl animate-bounce">🎈</div>
+        <div class="absolute top-4 right-6 text-3xl animate-pulse">⭐</div>
+        <div class="absolute bottom-2 left-10 text-2xl">🧸</div>
+        
+        <h1 class="text-3xl md:text-5xl font-black tracking-wide drop-shadow-sm text-slate-900">
+            🏰 VƯƠNG QUỐC TOÁN HỌC KỲ THÚ
+        </h1>
+        <p class="text-slate-800 mt-2 text-sm md:text-lg font-bold">
+            Trang web học toán siêu trực quan, tương tác vui nhộn cho các bạn nhỏ! 🚀
+        </p>
+
+        <!-- Menu chuyển đổi chủ đề (Tab Navigation) -->
+        <div class="flex flex-wrap justify-center gap-2 mt-6 max-w-5xl mx-auto">
+            <button onclick="switchTab('tong-hieu')" id="tab-tong-hieu" class="px-4 py-3 rounded-2xl font-extrabold text-xs md:text-base flex items-center gap-2 transition-all shadow-md bg-slate-900 text-white">
+                <i class="fa-solid fa-arrows-left-right text-yellow-300"></i> Tổng &amp; Hiệu
+            </button>
+            <button onclick="switchTab('giao-hoan')" id="tab-giao-hoan" class="px-4 py-3 rounded-2xl font-extrabold text-xs md:text-base flex items-center gap-2 transition-all shadow-md bg-white text-slate-700 hover:bg-slate-100">
+                <i class="fa-solid fa-arrows-rotate text-blue-500"></i> Giao Hoán
+            </button>
+            <button onclick="switchTab('ket-hop')" id="tab-ket-hop" class="px-4 py-3 rounded-2xl font-extrabold text-xs md:text-base flex items-center gap-2 transition-all shadow-md bg-white text-slate-700 hover:bg-slate-100">
+                <i class="fa-solid fa-puzzle-piece text-pink-500"></i> Kết Hợp
+            </button>
+            <button onclick="switchTab('bieu-do')" id="tab-bieu-do" class="px-4 py-3 rounded-2xl font-extrabold text-xs md:text-base flex items-center gap-2 transition-all shadow-md bg-white text-slate-700 hover:bg-slate-100">
+                <i class="fa-solid fa-chart-simple text-emerald-500"></i> Biểu Đồ
+            </button>
+            <button onclick="switchTab('dau-truong')" id="tab-dau-truong" class="px-4 py-3 rounded-2xl font-black text-xs md:text-base flex items-center gap-2 transition-all shadow-md bg-gradient-to-r from-red-500 to-yellow-500 text-white animate-pulse">
+                <i class="fa-solid fa-trophy text-yellow-200"></i> Đấu Trường 299
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 py-8 max-w-5xl">
+        
+        <!-- ==================== TAB 1: TỔNG VÀ HIỆU ==================== -->
+        <div id="content-tong-hieu" class="tab-content">
+            <!-- Nhập số thử nghiệm -->
+            <section class="bg-white rounded-3xl p-6 md:p-8 custom-shadow mb-8 pop-effect">
+                <h2 class="text-xl md:text-2xl font-bold text-sky-600 mb-6 flex items-center">
+                    <span class="bg-sky-100 text-sky-600 rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">1</span>
+                    Bước 1: Hãy chọn Đề Bài của riêng bạn!
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-slate-700 font-bold mb-2 flex justify-between">
+                                <span>Tổng của hai số: <span id="val-tong" class="text-emerald-500 text-lg">30</span></span>
+                                <span class="text-xs text-slate-400">(Số lớn + Số bé)</span>
+                            </label>
+                            <input type="range" id="input-tong" min="10" max="100" value="30" step="2"
+                                   class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-500">
+                            <div class="flex justify-between text-xs text-slate-400 mt-1">
+                                <span>10</span>
+                                <span>50</span>
+                                <span>100</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-slate-700 font-bold mb-2 flex justify-between">
+                                <span>Hiệu của hai số: <span id="val-hieu" class="text-rose-500 text-lg">10</span></span>
+                                <span class="text-xs text-slate-400">(Số lớn - Số bé)</span>
+                            </label>
+                            <input type="range" id="input-hieu" min="2" max="20" value="10" step="2"
+                                   class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-rose-500">
+                            <div class="flex justify-between text-xs text-slate-400 mt-1">
+                                <span>2</span>
+                                <span>10</span>
+                                <span>20</span>
+                            </div>
+                            <p id="hieu-warning" class="text-amber-500 text-xs font-semibold mt-1 hidden">
+                                <i class="fa-solid fa-triangle-exclamation"></i> Hiệu không được lớn hơn hoặc bằng Tổng đâu nhé!
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-sky-50 rounded-2xl p-6 border-2 border-dashed border-sky-200 text-center">
+                        <p class="text-slate-500 font-semibold mb-2">Đề bài hiện tại của chúng mình:</p>
+                        <div class="text-2xl font-black text-sky-700 animate-pulse">
+                            Tổng = <span id="de-tong" class="text-emerald-600">30</span> &amp; Hiệu = <span id="de-hieu" class="text-rose-600">10</span>
+                        </div>
+                        <p class="text-slate-400 text-xs mt-3">
+                            (Hãy kéo thanh trượt ở bên cạnh để thay đổi đề bài nhé!)
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sơ đồ đoạn thẳng trực quan -->
+            <section class="bg-white rounded-3xl p-6 md:p-8 custom-shadow mb-8 pop-effect">
+                <h2 class="text-xl md:text-2xl font-bold text-violet-600 mb-6 flex items-center">
+                    <span class="bg-violet-100 text-violet-600 rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">2</span>
+                    Bước 2: Xem Sơ Đồ Đoạn Thẳng Xịn Xò!
+                </h2>
+
+                <div class="space-y-8 py-4">
+                    <!-- Sơ đồ Số Lớn -->
+                    <div class="flex flex-col md:flex-row md:items-center">
+                        <span class="w-24 font-bold text-slate-700 mb-2 md:mb-0">Số lớn:</span>
+                        <div class="flex-grow flex items-center">
+                            <div id="segment-sl-main" class="h-8 bg-sky-400 rounded-l-lg flex items-center justify-center text-white font-extrabold shadow-inner transition-all duration-500" style="width: 60%;">
+                                Số bé
+                            </div>
+                            <div id="segment-sl-diff" class="h-8 bg-rose-400 rounded-r-lg flex items-center justify-center text-white font-extrabold border-l-2 border-dashed border-white shadow-inner transition-all duration-500 relative" style="width: 30%;">
+                                Hiệu
+                                <div class="absolute -bottom-6 left-0 right-0 text-center text-xs text-rose-600 font-bold">
+                                    <i class="fa-solid fa-caret-up"></i> <span class="lbl-diff-val">10</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sơ đồ Số Bé -->
+                    <div class="flex flex-col md:flex-row md:items-center">
+                        <span class="w-24 font-bold text-slate-700 mb-2 md:mb-0">Số bé:</span>
+                        <div class="flex-grow flex items-center">
+                            <div id="segment-sb-main" class="h-8 bg-emerald-400 rounded-lg flex items-center justify-center text-white font-extrabold shadow-inner transition-all duration-500" style="width: 60%;">
+                                Số bé
+                            </div>
+                            <div class="h-8 bg-transparent transition-all duration-500 border-r-2 border-dashed border-slate-300" style="width: 30%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center bg-amber-50 p-4 rounded-xl">
+                    <span class="text-amber-800 font-bold mb-2 md:mb-0">
+                        <i class="fa-solid fa-arrows-left-right text-amber-500 mr-2"></i>
+                        Gộp cả hai đoạn thẳng lại chính là Tổng:
+                    </span>
+                    <span class="text-xl font-black text-amber-600">
+                        Tổng = <span class="lbl-tong-val">30</span>
+                    </span>
+                </div>
+            </section>
+
+            <!-- Hai cách giải thông thái -->
+            <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <!-- Cách 1: Tìm số bé trước -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 custom-shadow border-2 border-transparent hover:border-emerald-300 transition-all flex flex-col justify-between">
+                    <div>
+                        <span class="bg-emerald-100 text-emerald-700 font-bold px-3 py-1 rounded-full text-xs">CÁCH 1</span>
+                        <h3 class="text-xl font-extrabold text-emerald-600 mt-3 mb-4">✂️ "Cắt đuôi" để tìm Số Bé trước</h3>
+                        <p class="text-slate-600 text-sm mb-6">Hãy tưởng tượng dùng chiếc kéo cắt bỏ phần Hiệu thừa ra của Số lớn. Ta còn lại 2 đoạn thẳng bằng nhau và đều bằng **Số bé**.</p>
+
+                        <div class="bg-slate-50 p-4 rounded-2xl mb-6">
+                            <div class="flex items-center space-y-2 flex-col">
+                                <div class="w-full flex items-center">
+                                    <div class="h-6 bg-sky-300 rounded-l-md transition-all duration-500" style="width: 70%;"></div>
+                                    <div id="cut-part" class="h-6 bg-rose-300/40 border-l-2 border-dashed border-red-400 rounded-r-md flex items-center justify-center text-[10px] text-rose-700 font-bold transition-all duration-500" style="width: 30%;">
+                                        <i class="fa-solid fa-scissors mr-1 text-red-500 animate-bounce"></i>Cắt!
+                                    </div>
+                                </div>
+                                <div class="w-full flex items-center">
+                                    <div class="h-6 bg-emerald-300 rounded-md transition-all duration-500" style="width: 70%;"></div>
+                                    <div class="h-6 bg-transparent" style="width: 30%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-emerald-50 rounded-2xl p-4 border border-emerald-100 space-y-3">
+                            <div>
+                                <span class="text-xs text-emerald-700 font-bold block">Bước 1: Tìm 2 lần số bé</span>
+                                <div class="text-sm font-semibold">Tổng mới = <span class="lbl-tong-val">30</span> - <span class="lbl-hieu-val">10</span> = <span id="step1-sub-val" class="font-bold text-emerald-600">20</span></div>
+                            </div>
+                            <div>
+                                <span class="text-xs text-emerald-700 font-bold block">Bước 2: Tìm Số bé</span>
+                                <div class="text-sm font-semibold">Số bé = <span id="step1-sub-val2">20</span> : 2 = <span id="ans-sobe-1" class="font-bold text-emerald-600 text-lg">10</span></div>
+                            </div>
+                            <div>
+                                <span class="text-xs text-emerald-700 font-bold block">Bước 3: Tìm Số lớn</span>
+                                <div class="text-sm font-semibold">Số lớn = Số bé + Hiệu = <span id="ans-sobe-1-copy">10</span> + <span class="lbl-hieu-val">10</span> = <span id="ans-solon-1" class="font-bold text-sky-600 text-lg">20</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 bg-emerald-600 text-white p-3 rounded-xl text-center font-bold text-sm">💡 Số bé = (Tổng - Hiệu) : 2</div>
+                </div>
+
+                <!-- Cách 2: Tìm số lớn trước -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 custom-shadow border-2 border-transparent hover:border-sky-300 transition-all flex flex-col justify-between">
+                    <div>
+                        <span class="bg-sky-100 text-sky-700 font-bold px-3 py-1 rounded-full text-xs">CÁCH 2</span>
+                        <h3 class="text-xl font-extrabold text-sky-600 mt-3 mb-4">🧩 "Nối thêm" để tìm Số Lớn trước</h3>
+                        <p class="text-slate-600 text-sm mb-6">Hãy tưởng tượng chúng ta nối thêm một đoạn bằng đúng phần Hiệu vào Số bé. Ta được 2 đoạn thẳng bằng nhau và bằng **Số lớn**.</p>
+
+                        <div class="bg-slate-50 p-4 rounded-2xl mb-6">
+                            <div class="flex items-center space-y-2 flex-col">
+                                <div class="w-full flex items-center">
+                                    <div class="h-6 bg-sky-300 rounded-md transition-all duration-500" style="width: 70%;"></div>
+                                    <div class="h-6 bg-sky-400/80 rounded-r-md border-l border-white transition-all duration-500" style="width: 30%;"></div>
+                                </div>
+                                <div class="w-full flex items-center">
+                                    <div class="h-6 bg-emerald-300 rounded-l-md transition-all duration-500" style="width: 70%;"></div>
+                                    <div id="add-part" class="h-6 bg-rose-300/60 border-l-2 border-dashed border-blue-400 rounded-r-md flex items-center justify-center text-[10px] text-blue-700 font-bold transition-all duration-500" style="width: 30%;">Nối thêm!</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-sky-50 rounded-2xl p-4 border border-sky-100 space-y-3">
+                            <div>
+                                <span class="text-xs text-sky-700 font-bold block">Bước 1: Tìm 2 lần số lớn</span>
+                                <div class="text-sm font-semibold">Tổng mới = <span class="lbl-tong-val">30</span> + <span class="lbl-hieu-val">10</span> = <span id="step2-add-val" class="font-bold text-sky-600">40</span></div>
+                            </div>
+                            <div>
+                                <span class="text-xs text-sky-700 font-bold block">Bước 2: Tìm Số lớn</span>
+                                <div class="text-sm font-semibold">Số lớn = <span id="step2-add-val2">40</span> : 2 = <span id="ans-solon-2" class="font-bold text-sky-600 text-lg">20</span></div>
+                            </div>
+                            <div>
+                                <span class="text-xs text-sky-700 font-bold block">Bước 3: Tìm Số bé</span>
+                                <div class="text-sm font-semibold">Số bé = Số lớn - Hiệu = <span id="ans-solon-2-copy">20</span> - <span class="lbl-hieu-val">10</span> = <span id="ans-sobe-2" class="font-bold text-emerald-600 text-lg">10</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 bg-sky-600 text-white p-3 rounded-xl text-center font-bold text-sm">💡 Số lớn = (Tổng + Hiệu) : 2</div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ==================== TAB 2: TÍNH CHẤT GIAO HOÁN ==================== -->
+        <div id="content-giao-hoan" class="tab-content hidden">
+            <section class="bg-white rounded-3xl p-6 md:p-8 custom-shadow mb-8 pop-effect">
+                <h2 class="text-2xl font-black text-blue-600 mb-4">
+                    🔄 Tính chất Giao Hoán là gì nhỉ?
+                </h2>
+                <p class="text-slate-600 text-sm md:text-base leading-relaxed mb-6">
+                    Trong toán học, "giao hoán" có nghĩa là **đổi chỗ**. <br>
+                    Khi chúng mình đổi chỗ các số trong một **phép cộng** hoặc **phép nhân**, thì **kết quả vẫn giữ nguyên không đổi** đấy! Giống như việc con xếp kẹo màu đỏ trước hay kẹo màu xanh trước thì tổng số kẹo vẫn thế vậy!
+                </p>
+
+                <!-- Phép cộng giao hoán -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100 mb-8">
+                    <h3 class="text-lg font-bold text-emerald-600 mb-4">1. Đối với phép cộng: $a + b = b + a$</h3>
+                    
+                    <div class="flex flex-col md:flex-row items-center justify-around gap-6 py-4">
+                        <!-- Phép toán thứ 1 -->
+                        <div id="sum-block-1" class="flex items-center gap-2 bg-white p-4 rounded-xl shadow-sm transition-all duration-500">
+                            <span class="font-bold text-lg text-rose-500">3 quả táo đỏ</span>
+                            <div class="flex gap-1" id="apples-red">
+                                <span class="text-2xl animate-pulse">🍎</span>
+                                <span class="text-2xl animate-pulse">🍎</span>
+                                <span class="text-2xl animate-pulse">🍎</span>
+                            </div>
+                            <span class="font-bold text-2xl mx-2">+</span>
+                            <span class="font-bold text-lg text-emerald-500">2 quả táo xanh</span>
+                            <div class="flex gap-1" id="apples-green">
+                                <span class="text-2xl animate-pulse">🍏</span>
+                                <span class="text-2xl animate-pulse">🍏</span>
+                            </div>
+                        </div>
+
+                        <!-- Nút bấm Đổi Chỗ phép cộng -->
+                        <button onclick="swapAddition()" class="bg-blue-500 hover:bg-blue-600 text-white font-extrabold px-6 py-3 rounded-full shadow-md flex items-center gap-2 transform active:scale-95 transition-all">
+                            <i class="fa-solid fa-arrows-rotate"></i> Đổi chỗ ngay!
+                        </button>
+
+                        <!-- Kết quả phép cộng -->
+                        <div class="text-center">
+                            <span class="text-sm block text-slate-400 font-bold">Kết quả:</span>
+                            <span class="text-3xl font-black text-blue-600" id="addition-result">5 quả táo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phép nhân giao hoán -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100">
+                    <h3 class="text-lg font-bold text-amber-600 mb-4">2. Đối với phép nhân: $a \times b = b \times a$</h3>
+                    <p class="text-xs text-slate-400 mb-4 italic">(Gợi ý: Hãy tưởng tượng xếp các ngôi sao theo hàng và cột nhé)</p>
+                    
+                    <div class="flex flex-col lg:flex-row items-center justify-around gap-8">
+                        <!-- Điều khiển Grid -->
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4">
+                                <label class="font-bold text-slate-700 w-24">Số dòng:</label>
+                                <input type="number" id="grid-rows" min="1" max="5" value="3" onchange="drawCommutativeGrid()" class="bg-white border-2 border-slate-200 rounded-lg p-1 w-16 text-center font-bold">
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <label class="font-bold text-slate-700 w-24">Số cột:</label>
+                                <input type="number" id="grid-cols" min="1" max="5" value="4" onchange="drawCommutativeGrid()" class="bg-white border-2 border-slate-200 rounded-lg p-1 w-16 text-center font-bold">
+                            </div>
+                            <button onclick="swapGrid()" class="bg-amber-500 hover:bg-amber-600 text-white font-extrabold px-6 py-3 rounded-xl w-full shadow-md flex items-center justify-center gap-2 transform active:scale-95 transition-all">
+                                <i class="fa-solid fa-arrows-spin"></i> Xoay ngang / dọc grid
+                            </button>
+                        </div>
+
+                        <!-- Hiển thị Grid -->
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center flex flex-col items-center">
+                            <div class="text-xl font-extrabold text-amber-600 mb-4" id="grid-formula">
+                                3 dòng × 4 cột = 12 ngôi sao
+                            </div>
+                            <div id="stars-grid" class="grid gap-2 p-4 bg-amber-50/50 rounded-xl border border-dashed border-amber-300">
+                                <!-- Tạo bằng JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ==================== TAB 3: TÍNH CHẤT KẾT HỢP ==================== -->
+        <div id="content-ket-hop" class="tab-content hidden">
+            <section class="bg-white rounded-3xl p-6 md:p-8 custom-shadow mb-8 pop-effect">
+                <h2 class="text-2xl font-black text-pink-600 mb-4">
+                    🧩 Tính chất Kết Hợp là gì nhỉ?
+                </h2>
+                <p class="text-slate-600 text-sm md:text-base leading-relaxed mb-6">
+                    Khi cộng hoặc nhân ba số, chúng mình **muốn gộp (kết hợp) cặp số nào trước cũng được**, kết quả cuối cùng không hề thay đổi!<br>
+                    Ký hiệu dấu ngoặc đơn `()` chính là cách báo hiệu: *"Hãy tính tớ trước nhé!"*.
+                </p>
+
+                <!-- Phép cộng kết hợp -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100 mb-8">
+                    <h3 class="text-lg font-bold text-pink-500 mb-4">1. Kết hợp trong phép cộng: $(a + b) + c = a + (b + c)$</h3>
+                    <p class="text-sm text-slate-500 mb-6">Ví dụ với 3 nhóm kẹo màu sắc khác nhau: **2 kẹo đỏ (🍬), 3 kẹo xanh (🍭), và 4 kẹo vàng (🍪)**.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Cách gộp 1 -->
+                        <div class="bg-white p-5 rounded-2xl shadow-sm border-2 border-pink-100 relative">
+                            <span class="absolute -top-3 -left-3 bg-pink-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold">A</span>
+                            <p class="font-extrabold text-pink-700 text-center text-lg mb-3">Tính (đỏ + xanh) trước rồi cộng vàng</p>
+                            <div class="flex justify-center items-center gap-2 mb-4 text-2xl">
+                                <span class="font-bold text-slate-400">(</span>
+                                <span>🍬🍬</span>
+                                <span class="font-bold text-slate-400">+</span>
+                                <span>🍭🍭🍭</span>
+                                <span class="font-bold text-slate-400">)</span>
+                                <span class="font-bold text-slate-400">+</span>
+                                <span>🍪🍪🍪🍪</span>
+                            </div>
+                            <div class="bg-slate-100 text-slate-700 p-3 rounded-xl text-center font-bold">
+                                (2 + 3) + 4 = 5 + 4 = <span class="text-xl text-pink-600">9</span>
+                            </div>
+                        </div>
+
+                        <!-- Cách gộp 2 -->
+                        <div class="bg-white p-5 rounded-2xl shadow-sm border-2 border-sky-100 relative">
+                            <span class="absolute -top-3 -left-3 bg-sky-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold">B</span>
+                            <p class="font-extrabold text-sky-700 text-center text-lg mb-3">Giữ đỏ lại, tính (xanh + vàng) trước</p>
+                            <div class="flex justify-center items-center gap-2 mb-4 text-2xl">
+                                <span>🍬🍬</span>
+                                <span class="font-bold text-slate-400">+</span>
+                                <span class="font-bold text-slate-400">(</span>
+                                <span>🍭🍭🍭</span>
+                                <span class="font-bold text-slate-400">+</span>
+                                <span>🍪🍪🍪🍪</span>
+                                <span class="font-bold text-slate-400">)</span>
+                            </div>
+                            <div class="bg-slate-100 text-slate-700 p-3 rounded-xl text-center font-bold">
+                                2 + (3 + 4) = 2 + 7 = <span class="text-xl text-sky-600">9</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phép nhân kết hợp -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100">
+                    <h3 class="text-lg font-bold text-indigo-600 mb-4">2. Kết hợp trong phép nhân: $(a \times b) \times c = a \times (b \times c)$</h3>
+                    <p class="text-sm text-slate-500 mb-6">Ví dụ: Chúng ta cần tính số lượng hộp sữa trong **2 thùng**, mỗi thùng có **3 lốc sữa**, mỗi lốc có **4 hộp**.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Cách gộp 1 -->
+                        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+                            <p class="font-bold text-slate-700 text-center mb-3">Cách 1: Tính số lốc sữa trong 2 thùng trước</p>
+                            <div class="bg-indigo-50 text-indigo-900 p-4 rounded-xl mb-4 text-center">
+                                <span class="block text-xs font-semibold uppercase tracking-wider text-indigo-500">Bước 1: Số lốc sữa trong cả 2 thùng</span>
+                                <span class="text-lg font-black">(2 thùng × 3 lốc) = 6 lốc sữa</span>
+                            </div>
+                            <div class="bg-indigo-600 text-white p-3 rounded-xl text-center font-bold text-lg">
+                                6 lốc × 4 hộp = 24 hộp sữa 🥛
+                            </div>
+                        </div>
+
+                        <!-- Cách gộp 2 -->
+                        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+                            <p class="font-bold text-slate-700 text-center mb-3">Cách 2: Tính số hộp trong 1 thùng trước</p>
+                            <div class="bg-emerald-50 text-emerald-900 p-4 rounded-xl mb-4 text-center">
+                                <span class="block text-xs font-semibold uppercase tracking-wider text-emerald-500">Bước 1: Số hộp sữa trong 1 thùng</span>
+                                <span class="text-lg font-black">(3 lốc × 4 hộp) = 12 hộp sữa</span>
+                            </div>
+                            <div class="bg-emerald-600 text-white p-3 rounded-xl text-center font-bold text-lg">
+                                2 thùng × 12 hộp = 24 hộp sữa 🥛
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ==================== TAB 4: BIỂU ĐỒ THỐNG KÊ ==================== -->
+        <div id="content-bieu-do" class="tab-content hidden">
+            <section class="bg-white rounded-3xl p-6 md:p-8 custom-shadow mb-8 pop-effect">
+                <h2 class="text-2xl font-black text-emerald-600 mb-4 flex items-center">
+                    📊 Tập Làm Nhà Phân Tích Nhí!
+                </h2>
+                <p class="text-slate-600 text-sm md:text-base leading-relaxed mb-6">
+                    Biểu đồ là một cách tuyệt đẹp để thể hiện các con số dưới dạng hình vẽ cao thấp khác nhau. Hãy giúp các bạn thú thống kê số lượng trái cây thu hoạch được trong vườn nhé!
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Điều khiển số lượng trái cây -->
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-6">
+                        <h3 class="font-extrabold text-slate-800 border-b pb-2">🍎 Trái cây trong vườn</h3>
+                        
+                        <!-- Táo -->
+                        <div class="flex items-center justify-between bg-white p-3 rounded-xl shadow-sm">
+                            <div class="flex items-center gap-2">
+                                <span class="text-3xl">🍎</span>
+                                <span class="font-bold text-sm">Quả Táo</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <button onclick="adjustFruit('tao', -1)" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-black text-lg">-</button>
+                                <span id="cnt-tao" class="font-black text-xl text-red-500 w-8 text-center">5</span>
+                                <button onclick="adjustFruit('tao', 1)" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-black text-lg">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Chuối -->
+                        <div class="flex items-center justify-between bg-white p-3 rounded-xl shadow-sm">
+                            <div class="flex items-center gap-2">
+                                <span class="text-3xl">🍌</span>
+                                <span class="font-bold text-sm">Quả Chuối</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <button onclick="adjustFruit('chuoi', -1)" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-black text-lg">-</button>
+                                <span id="cnt-chuoi" class="font-black text-xl text-amber-500 w-8 text-center">8</span>
+                                <button onclick="adjustFruit('chuoi', 1)" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-black text-lg">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Cam -->
+                        <div class="flex items-center justify-between bg-white p-3 rounded-xl shadow-sm">
+                            <div class="flex items-center gap-2">
+                                <span class="text-3xl">🍊</span>
+                                <span class="font-bold text-sm">Quả Cam</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <button onclick="adjustFruit('cam', -1)" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-black text-lg">-</button>
+                                <span id="cnt-cam" class="font-black text-xl text-orange-500 w-8 text-center">4</span>
+                                <button onclick="adjustFruit('cam', 1)" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-black text-lg">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hiển thị biểu đồ hình cột co giãn -->
+                    <div class="lg:col-span-2 bg-slate-900 rounded-2xl p-6 flex flex-col justify-between text-white relative min-h-[300px]">
+                        <div class="text-center font-extrabold text-sm tracking-widest text-emerald-400 mb-4">
+                            BIỂU ĐỒ SỐ LƯỢNG TRÁI CÂY THU HOẠCH
+                        </div>
+
+                        <!-- Khu vực các cột biểu đồ -->
+                        <div class="flex-grow flex items-end justify-around gap-4 px-4 h-48 border-b-2 border-slate-700">
+                            <!-- Cột Táo -->
+                            <div class="flex flex-col items-center w-1/4 h-full justify-end">
+                                <span id="chart-val-tao" class="font-black text-red-400 text-lg mb-2">5</span>
+                                <div id="bar-tao" class="w-full bg-gradient-to-t from-red-600 to-red-400 rounded-t-xl transition-all duration-500" style="height: 50%;"></div>
+                            </div>
+
+                            <!-- Cột Chuối -->
+                            <div class="flex flex-col items-center w-1/4 h-full justify-end">
+                                <span id="chart-val-chuoi" class="font-black text-amber-400 text-lg mb-2">8</span>
+                                <div id="bar-chuoi" class="w-full bg-gradient-to-t from-amber-500 to-yellow-300 rounded-t-xl transition-all duration-500" style="height: 80%;"></div>
+                            </div>
+
+                            <!-- Cột Cam -->
+                            <div class="flex flex-col items-center w-1/4 h-full justify-end">
+                                <span id="chart-val-cam" class="font-black text-orange-400 text-lg mb-2">4</span>
+                                <div id="bar-cam" class="w-full bg-gradient-to-t from-orange-600 to-orange-400 rounded-t-xl transition-all duration-500" style="height: 40%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Chú thích chân cột -->
+                        <div class="flex justify-around text-center text-xs md:text-sm font-bold mt-3 text-slate-400">
+                            <span class="w-1/4 text-red-400">🍎 Táo</span>
+                            <span class="w-1/4 text-yellow-300">🍌 Chuối</span>
+                            <span class="w-1/4 text-orange-400">🍊 Cam</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ==================== TAB 5: ĐẤU TRƯỜNG THÁCH ĐẤU 299 CÂU HỎI (MỚI) ==================== -->
+        <div id="content-dau-truong" class="tab-content hidden">
+            <section class="bg-white rounded-3xl p-6 md:p-8 custom-shadow mb-8 border-4 border-amber-400 relative">
+                <!-- Nhãn trang trí góc -->
+                <div class="absolute -top-4 -right-4 bg-red-500 text-white text-xs px-4 py-2 rounded-full font-black shadow-lg transform rotate-12 animate-bounce">
+                    CHẾ ĐỘ THÁCH ĐẤU 🔥
+                </div>
+
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-amber-500">
+                        🏆 Đấu Trường Trí Tuệ 299 Câu Hỏi
+                    </h2>
+                    <p class="text-slate-600 text-sm md:text-base mt-2 font-semibold">
+                        Hãy chọn chủ đề yêu thích và giải hết 299 câu để mở khóa Cúp Vàng Vinh Quang!
+                    </p>
+                </div>
+
+                <!-- Bộ chọn chủ đề thi đấu -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                    <button onclick="selectArenaTopic('tong-hieu')" id="btn-arena-tong-hieu" class="p-4 rounded-2xl border-2 font-bold text-sm text-center transition-all bg-sky-50 border-sky-400 text-sky-800">
+                        <div class="text-2xl mb-1">📐</div>
+                        Tổng &amp; Hiệu
+                    </button>
+                    <button onclick="selectArenaTopic('giao-hoan')" id="btn-arena-giao-hoan" class="p-4 rounded-2xl border-2 font-bold text-sm text-center transition-all bg-white border-slate-200 text-slate-700 hover:bg-slate-50">
+                        <div class="text-2xl mb-1">🔄</div>
+                        Giao Hoán
+                    </button>
+                    <button onclick="selectArenaTopic('ket-hop')" id="btn-arena-ket-hop" class="p-4 rounded-2xl border-2 font-bold text-sm text-center transition-all bg-white border-slate-200 text-slate-700 hover:bg-slate-50">
+                        <div class="text-2xl mb-1">🧩</div>
+                        Kết Hợp
+                    </button>
+                    <button onclick="selectArenaTopic('bieu-do')" id="btn-arena-bieu-do" class="p-4 rounded-2xl border-2 font-bold text-sm text-center transition-all bg-white border-slate-200 text-slate-700 hover:bg-slate-50">
+                        <div class="text-2xl mb-1">📊</div>
+                        Biểu Đồ
+                    </button>
+                </div>
+
+                <!-- Thanh Tiến Trình / Thống Kê -->
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 mb-8">
+                    <div class="flex justify-between items-center text-sm md:text-base font-black text-amber-800 mb-2">
+                        <span>Tiến trình chủ đề: <span id="arena-topic-title" class="text-red-600">Tổng &amp; Hiệu</span></span>
+                        <span>Câu <span id="arena-current-step">1</span> / 299</span>
+                    </div>
+                    <!-- Thanh tiến độ rực rỡ -->
+                    <div class="w-full bg-slate-200 h-6 rounded-full overflow-hidden shadow-inner relative flex items-center">
+                        <div id="arena-progress-bar" class="bg-gradient-to-r from-red-500 via-amber-400 to-emerald-500 h-full transition-all duration-300" style="width: 0.33%;"></div>
+                        <span id="arena-progress-percent" class="absolute left-1/2 -translate-x-1/2 text-[10px] md:text-xs font-black text-slate-800">0.3%</span>
+                    </div>
+                    <div class="flex justify-between text-xs text-slate-400 mt-2 font-semibold">
+                        <span>Khởi đầu 🌱</span>
+                        <span>Đạt 150 câu 🏅</span>
+                        <span>Vinh quang 🏆</span>
+                    </div>
+                </div>
+
+                <!-- KHU VỰC CÂU HỎI & ĐÁP ÁN (SẼ CHUYỂN TRẠNG THÁI KHI HOÀN THÀNH) -->
+                <div id="arena-quiz-box" class="bg-slate-50 border border-slate-200 rounded-2xl p-6 min-h-[250px] flex flex-col justify-between">
+                    <div>
+                        <!-- Câu hỏi -->
+                        <div class="flex gap-2 items-start mb-6">
+                            <span class="bg-red-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-black shrink-0 shadow-sm">Q</span>
+                            <p id="arena-question-text" class="text-base md:text-xl font-extrabold text-slate-800 leading-relaxed pt-1">
+                                Đang tải câu hỏi...
+                            </p>
+                        </div>
+
+                        <!-- Các đáp án chọn lựa -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="arena-options-container">
+                            <!-- Đáp án sinh động từ JS -->
+                        </div>
+                    </div>
+
+                    <!-- Khu giải thích / Phản hồi của câu hỏi -->
+                    <div id="arena-explanation-box" class="mt-6 p-4 rounded-xl hidden transition-all duration-300">
+                        <!-- Chèn phản hồi động -->
+                    </div>
+                </div>
+
+                <!-- MÀN HÌNH CHIẾN THẮNG (MẶC ĐỊNH ẨN) -->
+                <div id="arena-victory-box" class="hidden bg-gradient-to-br from-yellow-400 via-amber-300 to-orange-400 border border-amber-300 rounded-2xl p-8 text-center text-slate-900 flex flex-col items-center justify-center min-h-[350px]">
+                    <div class="text-6xl animate-bounce mb-4">🏆🎖️👑</div>
+                    <h3 class="text-2xl md:text-4xl font-black text-slate-900 mb-2">CHIẾN THẮNG HUY HOÀNG!</h3>
+                    <p class="text-sm md:text-lg font-bold text-amber-950 max-w-lg mb-6">
+                        Bạn đã xuất sắc chinh phục toàn bộ <span class="text-red-700 font-extrabold text-xl">299 câu hỏi</span> của chủ đề <span id="victory-topic-name" class="font-extrabold">Tổng &amp; Hiệu</span>! Bạn đích thực là một chiến thần toán học thực thụ!
+                    </p>
+                    <button onclick="resetCurrentArena()" class="bg-slate-950 text-white hover:bg-slate-900 font-black px-8 py-4 rounded-2xl shadow-xl flex items-center gap-2 transform active:scale-95 transition-all text-base md:text-lg">
+                        <i class="fa-solid fa-rotate-right text-yellow-300 animate-spin"></i> Chơi Lại Chủ Đề Này!
+                    </button>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <footer class="bg-slate-950 text-white py-6 px-4 text-center text-xs md:text-sm mt-12 rounded-t-[2rem]">
+        <p class="text-slate-400">Trình mô phỏng toán học cực kỳ sinh động dành cho trẻ em dưới 18 tuổi.</p>
+        <p class="text-slate-500 mt-1">Học mà chơi, chơi mà học! Chúc bạn luôn là một ngôi sao Toán học sáng ngời nhé! ⭐</p>
+    </footer>
+
+    <!-- Script điều khiển toán học -->
+    <script>
+        // Chức năng chuyển đổi Tab chính
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+
+            const tabs = ['tong-hieu', 'giao-hoan', 'ket-hop', 'bieu-do', 'dau-truong'];
+            tabs.forEach(id => {
+                const btn = document.getElementById(`tab-${id}`);
+                if (id === 'dau-truong') {
+                    btn.className = "px-4 py-3 rounded-2xl font-black text-xs md:text-base flex items-center gap-2 transition-all shadow-md bg-gradient-to-r from-red-500 to-yellow-500 text-white animate-pulse";
+                } else {
+                    btn.className = "px-4 py-3 rounded-2xl font-extrabold text-xs md:text-base flex items-center gap-2 transition-all shadow-md bg-white text-slate-700 hover:bg-slate-100";
+                }
+            });
+
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if (tabId === 'dau-truong') {
+                activeBtn.className = "px-4 py-3 rounded-2xl font-black text-xs md:text-base flex items-center gap-2 transition-all shadow-md bg-slate-950 text-yellow-300 border-2 border-yellow-300";
+                // Khi bật tab đấu trường, kích hoạt tạo câu hỏi cho chủ đề hiện tại ngay
+                loadArenaQuestion();
+            } else {
+                activeBtn.className = "px-4 py-3 rounded-2xl font-extrabold text-xs md:text-base flex items-center gap-2 transition-all shadow-md bg-slate-900 text-white";
+            }
+        }
+
+        /* ---------------- SUB-APP: TỔNG VÀ HIỆU ---------------- */
+        const inputTong = document.getElementById('input-tong');
+        const inputHieu = document.getElementById('input-hieu');
+        const valTong = document.getElementById('val-tong');
+        const valHieu = document.getElementById('val-hieu');
+        const deTong = document.getElementById('de-tong');
+        const deHieu = document.getElementById('de-hieu');
+        const hieuWarning = document.getElementById('hieu-warning');
+
+        const lblTongVals = document.querySelectorAll('.lbl-tong-val');
+        const lblHieuVals = document.querySelectorAll('.lbl-hieu-val');
+        const lblDiffVals = document.querySelectorAll('.lbl-diff-val');
+
+        const segSlMain = document.getElementById('segment-sl-main');
+        const segSlDiff = document.getElementById('segment-sl-diff');
+        const segSbMain = document.getElementById('segment-sb-main');
+        const cutPart = document.getElementById('cut-part');
+        const addPart = document.getElementById('add-part');
+
+        const step1SubVal = document.getElementById('step1-sub-val');
+        const step1SubVal2 = document.getElementById('step1-sub-val2');
+        const ansSobe1 = document.getElementById('ans-sobe-1');
+        const ansSobe1Copy = document.getElementById('ans-sobe-1-copy');
+        const ansSolon1 = document.getElementById('ans-solon-1');
+
+        const step2AddVal = document.getElementById('step2-add-val');
+        const step2AddVal2 = document.getElementById('step2-add-val2');
+        const ansSolon2 = document.getElementById('ans-solon-2');
+        const ansSolon2Copy = document.getElementById('ans-solon-2-copy');
+        const ansSobe2 = document.getElementById('ans-sobe-2');
+
+        function updateMath() {
+            let tong = parseInt(inputTong.value);
+            let hieu = parseInt(inputHieu.value);
+
+            if (hieu >= tong) {
+                hieu = tong - 2;
+                inputHieu.value = hieu;
+                hieuWarning.classList.remove('hidden');
+            } else {
+                hieuWarning.classList.add('hidden');
+            }
+
+            if ((tong - hieu) % 2 !== 0) {
+                if (hieu > 2) {
+                    hieu -= 1;
+                } else {
+                    hieu += 1;
+                }
+                inputHieu.value = hieu;
+            }
+
+            valTong.innerText = tong;
+            valHieu.innerText = hieu;
+            deTong.innerText = tong;
+            deHieu.innerText = hieu;
+
+            lblTongVals.forEach(el => el.innerText = tong);
+            lblHieuVals.forEach(el => el.innerText = hieu);
+            lblDiffVals.forEach(el => el.innerText = hieu);
+
+            const soBe = (tong - hieu) / 2;
+            const soLon = soBe + hieu;
+
+            const baseRatio = 65;
+            const diffRatio = (hieu / soBe) * baseRatio;
+            
+            let finalSbWidth = baseRatio;
+            let finalDiffWidth = diffRatio;
+            if (baseRatio + diffRatio > 95) {
+                const scale = 95 / (baseRatio + diffRatio);
+                finalSbWidth = baseRatio * scale;
+                finalDiffWidth = diffRatio * scale;
+            }
+
+            segSbMain.style.width = `${finalSbWidth}%`;
+            segSlMain.style.width = `${finalSbWidth}%`;
+            segSlDiff.style.width = `${finalDiffWidth}%`;
+            
+            if (cutPart) cutPart.style.width = `${finalDiffWidth}%`;
+            if (addPart) addPart.style.width = `${finalDiffWidth}%`;
+
+            const haiLanSobe = tong - hieu;
+            step1SubVal.innerText = haiLanSobe;
+            step1SubVal2.innerText = haiLanSobe;
+            ansSobe1.innerText = soBe;
+            ansSobe1Copy.innerText = soBe;
+            ansSolon1.innerText = soLon;
+
+            const haiLanSolon = tong + hieu;
+            step2AddVal.innerText = haiLanSolon;
+            step2AddVal2.innerText = haiLanSolon;
+            ansSolon2.innerText = soLon;
+            ansSolon2Copy.innerText = soLon;
+            ansSobe2.innerText = soBe;
+        }
+
+        inputTong.addEventListener('input', updateMath);
+        inputHieu.addEventListener('input', updateMath);
+        updateMath();
+
+
+        /* ---------------- SUB-APP: GIAO HOÁN ---------------- */
+        let isSwappedAddition = false;
+        function swapAddition() {
+            isSwappedAddition = !isSwappedAddition;
+            const block = document.getElementById('sum-block-1');
+
+            if (isSwappedAddition) {
+                block.innerHTML = `
+                    <span class="font-bold text-lg text-emerald-500">2 quả táo xanh</span>
+                    <div class="flex gap-1" id="apples-green">
+                        <span class="text-2xl animate-pulse">🍏</span>
+                        <span class="text-2xl animate-pulse">🍏</span>
+                    </div>
+                    <span class="font-bold text-2xl mx-2">+</span>
+                    <span class="font-bold text-lg text-rose-500">3 quả táo đỏ</span>
+                    <div class="flex gap-1" id="apples-red">
+                        <span class="text-2xl animate-pulse">🍎</span>
+                        <span class="text-2xl animate-pulse">🍎</span>
+                        <span class="text-2xl animate-pulse">🍎</span>
+                    </div>
+                `;
+            } else {
+                block.innerHTML = `
+                    <span class="font-bold text-lg text-rose-500">3 quả táo đỏ</span>
+                    <div class="flex gap-1" id="apples-red">
+                        <span class="text-2xl animate-pulse">🍎</span>
+                        <span class="text-2xl animate-pulse">🍎</span>
+                        <span class="text-2xl animate-pulse">🍎</span>
+                    </div>
+                    <span class="font-bold text-2xl mx-2">+</span>
+                    <span class="font-bold text-lg text-emerald-500">2 quả táo xanh</span>
+                    <div class="flex gap-1" id="apples-green">
+                        <span class="text-2xl animate-pulse">🍏</span>
+                        <span class="text-2xl animate-pulse">🍏</span>
+                    </div>
+                `;
+            }
+        }
+
+        function drawCommutativeGrid() {
+            const rowsInput = document.getElementById('grid-rows');
+            const colsInput = document.getElementById('grid-cols');
+            
+            let r = parseInt(rowsInput.value);
+            let c = parseInt(colsInput.value);
+
+            if (r > 5) { r = 5; rowsInput.value = 5; }
+            if (r < 1) { r = 1; rowsInput.value = 1; }
+            if (c > 5) { c = 5; colsInput.value = 5; }
+            if (c < 1) { c = 1; colsInput.value = 1; }
+
+            const formulaText = document.getElementById('grid-formula');
+            formulaText.innerHTML = `${r} hàng × ${c} cột = <span class="text-amber-500">${r * c} ngôi sao</span>`;
+
+            const container = document.getElementById('stars-grid');
+            container.style.gridTemplateColumns = `repeat(${c}, minmax(0, 1fr))`;
+            
+            container.innerHTML = '';
+            for (let i = 0; i < r * c; i++) {
+                const star = document.createElement('div');
+                star.className = "text-2xl text-center bg-white p-2 rounded shadow-sm hover:scale-110 transition-transform cursor-pointer";
+                star.innerText = "⭐";
+                container.appendChild(star);
+            }
+        }
+
+        function swapGrid() {
+            const rowsInput = document.getElementById('grid-rows');
+            const colsInput = document.getElementById('grid-cols');
+            
+            const temp = rowsInput.value;
+            rowsInput.value = colsInput.value;
+            colsInput.value = temp;
+
+            drawCommutativeGrid();
+        }
+
+        drawCommutativeGrid();
+
+
+        /* ---------------- SUB-APP: BIỂU ĐỒ THỐNG KÊ ---------------- */
+        const fruits = { tao: 5, chuoi: 8, cam: 4 };
+        function adjustFruit(name, amount) {
+            fruits[name] += amount;
+            if (fruits[name] < 0) fruits[name] = 0;
+            if (fruits[name] > 10) fruits[name] = 10;
+
+            document.getElementById(`cnt-${name}`).innerText = fruits[name];
+            document.getElementById(`chart-val-${name}`).innerText = fruits[name];
+            
+            const bar = document.getElementById(`bar-${name}`);
+            bar.style.height = `${fruits[name] * 10}%`;
+        }
+
+
+        /* ========================================================================= */
+        /* ==================== MỚI: HỆ THỐNG ĐẤU TRƯỜNG 299 CÂU HỎI ==================== */
+        /* ========================================================================= */
+
+        // Đối tượng lưu trữ tiến trình thách đấu của mỗi chủ đề
+        const arenaState = {
+            currentTopic: 'tong-hieu',
+            progress: {
+                'tong-hieu': 1, // Đi từ câu 1 đến câu 299
+                'giao-hoan': 1,
+                'ket-hop': 1,
+                'bieu-do': 1
+            },
+            currentQuestion: null // Lưu trữ câu hỏi đang hiển thị để đối chiếu
+        };
+
+        const topicMeta = {
+            'tong-hieu': { name: 'Tổng & Hiệu', colorClass: 'border-sky-400' },
+            'giao-hoan': { name: 'Giao Hoán', colorClass: 'border-blue-400' },
+            'ket-hop': { name: 'Kết Hợp', colorClass: 'border-pink-400' },
+            'bieu-do': { name: 'Biểu Đồ', colorClass: 'border-emerald-400' }
+        };
+
+        // Chuyển chủ đề trong đấu trường
+        function selectArenaTopic(topicId) {
+            arenaState.currentTopic = topicId;
+
+            // Đổi trạng thái hiển thị của các nút bấm chọn chủ đề
+            const topics = ['tong-hieu', 'giao-hoan', 'ket-hop', 'bieu-do'];
+            topics.forEach(id => {
+                const btn = document.getElementById(`btn-arena-${id}`);
+                if (id === topicId) {
+                    btn.className = `p-4 rounded-2xl border-2 font-bold text-sm text-center transition-all bg-${getTopicThemeColor(id)}-50 border-${getTopicThemeColor(id)}-400 text-${getTopicThemeColor(id)}-800 shadow-md transform scale-105`;
+                } else {
+                    btn.className = "p-4 rounded-2xl border-2 font-bold text-sm text-center transition-all bg-white border-slate-200 text-slate-700 hover:bg-slate-50";
+                }
+            });
+
+            // Cập nhật giao diện theo chủ đề mới
+            document.getElementById('arena-topic-title').innerText = topicMeta[topicId].name;
+            loadArenaQuestion();
+        }
+
+        function getTopicThemeColor(id) {
+            if (id === 'tong-hieu') return 'sky';
+            if (id === 'giao-hoan') return 'blue';
+            if (id === 'ket-hop') return 'pink';
+            return 'emerald';
+        }
+
+        // Tạo câu hỏi tự động thuật toán hóa
+        function generateProceduralQuestion(topic, step) {
+            // Sử dụng "step" làm một phần của hạt giống (seed) hoặc biến thể để các con số luôn khác nhau và tăng dần độ khó
+            let questionText = "";
+            let options = [];
+            let correctIndex = 0;
+            let explanation = "";
+
+            if (topic === 'tong-hieu') {
+                // Đảm bảo tạo ra các bài toán có lời văn khác nhau
+                const names = [
+                    ["Chị", "em"], ["Lớp 4A", "lớp 4B"], ["Thùng thứ nhất", "thùng thứ hai"],
+                    ["Vườn nhà bác An", "vườn nhà bác Bình"], ["Bố", "con"], ["Túi thứ nhất", "túi thứ hai"],
+                    ["Minh", "Nam"], ["Kho A", "kho B"], ["Chiều dài", "chiều rộng"]
+                ];
+                const selectedName = names[step % names.length];
+                
+                // Thuật toán chọn Tổng và Hiệu ngẫu nhiên dựa vào số thứ tự câu hỏi
+                const baseValue = 10 + Math.floor(step / 3) * 2; // Khó dần
+                let hieu = 2 + (step % 8) * 2;
+                let tong = baseValue + hieu + (step % 2 === 0 ? 0 : 2); // Đảm bảo tổng lớn hơn hiệu và cùng chẵn/lẻ
+                
+                if ((tong - hieu) % 2 !== 0) {
+                    tong += 1;
+                }
+
+                const soBe = (tong - hieu) / 2;
+                const soLớn = soBe + hieu;
+
+                // Các kiểu cấu trúc đề bài
+                if (step % 3 === 0) {
+                    questionText = `[Câu ${step}] Hai số có tổng là ${tong} và hiệu là ${hieu}. Hãy tìm hai số đó.`;
+                } else if (step % 3 === 1) {
+                    questionText = `[Câu ${step}] ${selectedName[0]} và ${selectedName[1]} có tất cả là ${tong} quả bóng. Biết ${selectedName[0]} có nhiều hơn ${selectedName[1]} là ${hieu} quả bóng. Hỏi mỗi bên có bao nhiêu quả bóng?`;
+                } else {
+                    questionText = `[Câu ${step}] ${selectedName[0]} hơn ${selectedName[1]} là ${hieu} lít nước. Tổng số nước ở cả hai nơi là ${tong} lít. Tính số nước của mỗi bên.`;
+                }
+
+                options = [
+                    `Số lớn: ${soLớn}, Số bé: ${soBe}`,
+                    `Số lớn: ${soLớn + 2}, Số bé: ${soBe - 2}`,
+                    `Số lớn: ${soLớn - 1}, Số bé: ${soBe + 1}`,
+                    `Số lớn: ${tong}, Số bé: ${hieu}`
+                ];
+                // Shuffle options
+                correctIndex = 0; // Luôn đặt ban đầu là 0, sau đó hoán đổi ngẫu nhiên
+                explanation = `✨ <strong>Bí kíp giải câu ${step}:</strong><br>
+                               • Số bé = (Tổng - Hiệu) : 2 = (${tong} - ${hieu}) : 2 = <strong>${soBe}</strong>.<br>
+                               • Số lớn = Số bé + Hiệu = ${soBe} + ${hieu} = <strong>${soLớn}</strong> (hoặc lấy Tổng - Số bé = ${tong} - ${soBe} = ${soLớn}).`;
+
+            } else if (topic === 'giao-hoan') {
+                const addOrMul = step % 2 === 0; // Xen kẽ cộng và nhân
+                const num1 = 15 + (step % 40) + Math.floor(step / 10);
+                const num2 = 8 + (step % 30);
+
+                if (addOrMul) {
+                    // Phép cộng giao hoán
+                    questionText = `[Câu ${step}] Điền số thích hợp vào dấu hỏi chấm (?): <br><b class="text-indigo-600 text-lg">${num1} + ${num2} = ${num2} + ?</b>`;
+                    options = [`${num1}`, `${num2}`, `${num1 + num2}`, `${Math.abs(num1 - num2)}`];
+                    correctIndex = 0;
+                    explanation = `✨ <strong>Giải thích tính chất Giao Hoán:</strong><br>
+                               Khi ta đổi vị trí các số trong phép cộng, kết quả vẫn giữ nguyên: <br>
+                               ${num1} + ${num2} = ${num2} + <strong>${num1}</strong>. Do đó, số cần điền là ${num1}.`;
+                } else {
+                    // Phép nhân giao hoán
+                    questionText = `[Câu ${step}] Điền số thích hợp vào dấu hỏi chấm (?): <br><b class="text-amber-600 text-lg">${num1} × ${num2} = ? × ${num1}</b>`;
+                    options = [`${num2}`, `${num1}`, `${num1 * num2}`, `1`];
+                    correctIndex = 0;
+                    explanation = `✨ <strong>Giải thích tính chất Giao Hoán:</strong><br>
+                               Khi ta đổi vị trí các số trong phép nhân, kết quả không thay đổi: <br>
+                               ${num1} × ${num2} = <strong>${num2}</strong> × ${num1}. Số cần điền là ${num2}.`;
+                }
+
+            } else if (topic === 'ket-hop') {
+                const addOrMul = step % 2 === 0;
+                const a = 5 + (step % 15);
+                const b = 10 + (step % 12);
+                const c = 2 + (step % 8);
+
+                if (addOrMul) {
+                    const pattern = step % 2;
+                    if (pattern === 0) {
+                        questionText = `[Câu ${step}] Điền số thích hợp: <br><b class="text-pink-600 text-lg">(${a} + ${b}) + ${c} = ${a} + (${b} + ?)</b>`;
+                        options = [`${c}`, `${a}`, `${b}`, `${a+b+c}`];
+                    } else {
+                        questionText = `[Câu ${step}] Điền số thích hợp: <br><b class="text-pink-600 text-lg">(${a} + ${b}) + ${c} = ? + (${b} + ${c})</b>`;
+                        options = [`${a}`, `${c}`, `${b}`, `0`];
+                    }
+                    correctIndex = 0;
+                    explanation = `✨ <strong>Giải thích tính chất Kết Hợp:</strong><br>
+                               Khi cộng ba số, ta có thể kết hợp số thứ nhất với số thứ hai, hoặc số thứ hai với số thứ ba trước đều được: <br>
+                               (${a} + ${b}) + ${c} = ${a} + (${b} + ${c}).`;
+                } else {
+                    questionText = `[Câu ${step}] Điền số thích hợp: <br><b class="text-indigo-600 text-lg">(${a} × ${b}) × ${c} = ${a} × (? × ${c})</b>`;
+                    options = [`${b}`, `${a}`, `${c}`, `${a*b}`];
+                    correctIndex = 0;
+                    explanation = `✨ <strong>Giải thích tính chất Kết Hợp:</strong><br>
+                               Khi nhân ba số, việc kết hợp nhóm nào nhân trước cũng mang lại cùng một kết quả cuối cùng: <br>
+                               (${a} × ${b}) × ${c} = ${a} × (${b} × ${c}). Do đó dấu ? chính là ${b}.`;
+                }
+
+            } else { // bieu-do
+                const táo = 3 + (step % 8);
+                const chuối = 4 + ((step + 2) % 7);
+                const cam = 2 + ((step + 5) % 8);
+                
+                const questionType = step % 3;
+                if (questionType === 0) {
+                    questionText = `[Câu ${step}] Cho biểu đồ trái cây thu hoạch được: Táo = ${táo} quả, Chuối = ${chuối} quả, Cam = ${cam} quả. Hỏi quả nào được thu hoạch <b>nhiều nhất</b>?`;
+                    
+                    const list = [
+                        { name: "Táo", val: táo },
+                        { name: "Chuối", val: chuối },
+                        { name: "Cam", val: cam }
+                    ];
+                    list.sort((x, y) => y.val - x.val);
+                    
+                    options = [list[0].name, list[1].name, list[2].name, "Tất cả bằng nhau"];
+                    correctIndex = 0;
+                    explanation = `✨ <strong>Xem phân tích biểu đồ:</strong><br>
+                               • Số Táo = ${táo}<br>
+                               • Số Chuối = ${chuối}<br>
+                               • Số Cam = ${cam}<br>
+                               Vì số ${list[0].val} là lớn nhất nên quả <strong>${list[0].name}</strong> được thu hoạch nhiều nhất!`;
+                } else if (questionType === 1) {
+                    questionText = `[Câu ${step}] Dựa vào biểu đồ: Táo = ${táo} quả, Chuối = ${chuối} quả, Cam = ${cam} quả. Hỏi tổng số trái cây đã thu hoạch được là bao nhiêu quả?`;
+                    const tongSo = táo + chuối + cam;
+                    options = [`${tongSo} quả`, `${tongSo + 2} quả`, `${tongSo - 3} quả`, `15 quả`];
+                    correctIndex = 0;
+                    explanation = `✨ <strong>Xem phân tích biểu đồ:</strong><br>
+                               Tổng số trái cây = Táo + Chuối + Cam = ${táo} + ${chuối} + ${cam} = <strong>${tongSo}</strong> quả.`;
+                } else {
+                    questionText = `[Câu ${step}] Dựa vào biểu đồ: Táo = ${táo} quả, Chuối = ${chuối} quả, Cam = ${cam} quả. Hỏi số lượng Chuối nhiều hơn số Cam là bao nhiêu quả?`;
+                    const hieuSo = Math.abs(chuối - cam);
+                    options = [`${hieuSo} quả`, `${hieuSo + 1} quả`, `${hieuSo + 2} quả`, `0 quả`];
+                    correctIndex = 0;
+                    explanation = `✨ <strong>Xem phân tích biểu đồ:</strong><br>
+                               Số Chuối nhiều hơn số Cam là: ${chuối} (Chuối) - ${cam} (Cam) = <strong>${hieuSo}</strong> quả.`;
+                }
+            }
+
+            // Tiến hành xáo trộn (shuffle) các lựa chọn để đáp án đúng không phải lúc nào cũng là A (0)
+            const origOptions = [...options];
+            const correctText = origOptions[correctIndex];
+            
+            // Cách xáo trộn đơn giản
+            for (let i = options.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [options[i], options[j]] = [options[j], options[i]];
+            }
+            
+            // Tìm lại chỉ số mới của đáp án đúng
+            correctIndex = options.indexOf(correctText);
+
+            return {
+                questionText: questionText,
+                options: options,
+                correctIndex: correctIndex,
+                explanation: explanation
+            };
+        }
+
+        // Tải câu hỏi mới lên màn hình Đấu trường
+        function loadArenaQuestion() {
+            const topic = arenaState.currentTopic;
+            const currentStep = arenaState.progress[topic];
+
+            // Ẩn bảng phản hồi giải thích cũ
+            const explanationBox = document.getElementById('arena-explanation-box');
+            explanationBox.classList.add('hidden');
+
+            // Cập nhật thanh tiến trình
+            document.getElementById('arena-current-step').innerText = currentStep;
+            
+            const progressPercent = (currentStep / 299) * 100;
+            document.getElementById('arena-progress-bar').style.width = `${progressPercent}%`;
+            document.getElementById('arena-progress-percent').innerText = `${progressPercent.toFixed(1)}%`;
+
+            // Kiểm tra xem đã vượt qua câu 299 chưa
+            if (currentStep > 299) {
+                // Hiện màn hình chiến thắng mỹ mãn!
+                document.getElementById('arena-quiz-box').classList.add('hidden');
+                document.getElementById('arena-victory-box').classList.remove('hidden');
+                document.getElementById('victory-topic-name').innerText = topicMeta[topic].name;
+                return;
+            } else {
+                // Đảm bảo hiển thị khung câu hỏi bình thường
+                document.getElementById('arena-quiz-box').classList.remove('hidden');
+                document.getElementById('arena-victory-box').classList.add('hidden');
+            }
+
+            // Tạo câu hỏi ngẫu nhiên bằng thuật toán
+            const q = generateProceduralQuestion(topic, currentStep);
+            arenaState.currentQuestion = q;
+
+            // Đưa nội dung câu hỏi lên HTML
+            document.getElementById('arena-question-text').innerHTML = q.questionText;
+
+            // Xây dựng lại các nút lựa chọn đáp án
+            const optionsContainer = document.getElementById('arena-options-container');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((opt, index) => {
+                const button = document.createElement('button');
+                button.className = "arena-opt-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-amber-400 bg-white font-bold text-slate-700 hover:bg-amber-50/50 transition-all text-left flex items-center gap-3";
+                button.onclick = () => checkArenaAnswer(index);
+                button.innerHTML = `
+                    <span class="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-xs font-black text-slate-500 border border-slate-200 shrink-0 uppercase">${String.fromCharCode(97 + index)}</span>
+                    <span>${opt}</span>
+                `;
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        // Kiểm tra đáp án đấu trường
+        function checkArenaAnswer(selectedIndex) {
+            const q = arenaState.currentQuestion;
+            const explanationBox = document.getElementById('arena-explanation-box');
+            const optionButtons = document.querySelectorAll('.arena-opt-btn');
+
+            // Khóa không cho nhấn lại nhiều lần khi đang hiện giải thích
+            optionButtons.forEach(btn => btn.disabled = true);
+
+            explanationBox.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-200', 'bg-rose-50', 'text-rose-900', 'border-rose-200');
+
+            if (selectedIndex === q.correctIndex) {
+                // Tô màu xanh cho nút đúng
+                optionButtons[selectedIndex].className = "arena-opt-btn p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 font-bold text-emerald-800 text-left flex items-center gap-3 transform scale-102";
+                
+                // Hiển thị phản hồi chiến thắng
+                explanationBox.classList.add('bg-emerald-50', 'border-2', 'border-emerald-200', 'text-emerald-900');
+                explanationBox.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <span class="text-2xl animate-bounce">🎉</span>
+                        <div>
+                            <p class="font-extrabold text-emerald-700">Chính xác rồi! Bạn làm siêu quá!</p>
+                            <p class="text-sm mt-1">${q.explanation}</p>
+                            <button onclick="nextArenaQuestion()" class="mt-4 bg-emerald-600 hover:bg-emerald-700 text-white font-black px-6 py-2 rounded-xl text-sm transition-all shadow-md flex items-center gap-2">
+                                Tiếp tục chinh phục câu tiếp theo <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // Tô màu đỏ cho nút sai, tô xanh cho nút đúng để đối chiếu học tập
+                optionButtons[selectedIndex].className = "arena-opt-btn p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 font-bold text-rose-800 text-left flex items-center gap-3";
+                optionButtons[q.correctIndex].className = "arena-opt-btn p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 font-bold text-emerald-800 text-left flex items-center gap-3";
+
+                explanationBox.classList.add('bg-rose-50', 'border-2', 'border-rose-200', 'text-rose-900');
+                explanationBox.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <span class="text-2xl animate-shake">😢</span>
+                        <div>
+                            <p class="font-extrabold text-rose-700">Chưa chính xác rồi! Đừng nản lòng nhé, xem giải thích để học hỏi nha:</p>
+                            <p class="text-sm mt-1">${q.explanation}</p>
+                            <button onclick="nextArenaQuestion()" class="mt-4 bg-slate-800 hover:bg-slate-900 text-white font-black px-6 py-2 rounded-xl text-sm transition-all shadow-md flex items-center gap-2">
+                                Làm tiếp câu khác <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Chuyển sang câu hỏi đấu trường kế tiếp
+        function nextArenaQuestion() {
+            const topic = arenaState.currentTopic;
+            arenaState.progress[topic] += 1;
+            loadArenaQuestion();
+        }
+
+        // Chơi lại từ đầu chủ đề hiện tại (Nút chơi lại được yêu cầu)
+        function resetCurrentArena() {
+            const topic = arenaState.currentTopic;
+            arenaState.progress[topic] = 1; // Đặt lại tiến trình về câu 1
+            loadArenaQuestion();
+        }
+    </script>
+</body>
+</html>
